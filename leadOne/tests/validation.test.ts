@@ -3,7 +3,7 @@ import {
   createLeadSchema,
   normalizeCanadianPhone,
   updateLeadSchema,
-} from "@/lib/validation";
+} from "@/app/lib/validation";
 
 describe("normalizeCanadianPhone", () => {
   it.each([

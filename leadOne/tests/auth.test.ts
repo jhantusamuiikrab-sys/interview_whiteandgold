@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { authenticate } from "@/lib/auth";
+import { authenticate } from "@/app/lib/auth";
 import { API_KEY, makeRequest } from "./helpers";
 
 describe("authenticate", () => {
