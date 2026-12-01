@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message: "Validation failed",
-          errors: validation.error.flatten(),
+          errors: validation.error.issues,
         },
         { status: 400 },
       );
@@ -29,7 +29,11 @@ export async function POST(request: NextRequest) {
     let phone: string;
 
     try {
-      phone = normalizeCanadianPhone(data.phone);
+      const normalizedPhone = normalizeCanadianPhone(data.phone);
+      if (!normalizedPhone) {
+        throw new Error("Invalid Canadian phone number");
+      }
+      phone = normalizedPhone;
     } catch {
       return NextResponse.json(
         {

@@ -44,7 +44,7 @@ describe("authenticate", () => {
     expect(res?.status).toBe(500);
     expect(await res?.json()).toEqual({
       success: false,
-      message: "Server configuration error",
+       message: "Server authentication is not configured",
     });
   });
 

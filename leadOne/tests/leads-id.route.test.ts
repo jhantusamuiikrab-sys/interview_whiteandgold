@@ -89,7 +89,10 @@ describe("GET /api/leads/:id", () => {
 
 describe("PATCH /api/leads/:id", () => {
   const patch = (body: unknown, id = "1", headers = authed()) =>
-    PATCH(makeRequest(url(id), { method: "PATCH", headers, body }), idContext(id));
+    PATCH(
+      makeRequest(url(id), { method: "PATCH", headers, body }),
+      idContext(id),
+    );
 
   it("requires authentication and does not open a DB connection", async () => {
     const res = await patch({ status: "contacted" }, "1", {});
@@ -207,7 +210,9 @@ describe("PATCH /api/leads/:id", () => {
   });
 
   it("allows same-status even for terminal states", async () => {
-    scriptClient({ "FOR UPDATE": { rows: [{ id: "1", status: "closed_won" }] } });
+    scriptClient({
+      "FOR UPDATE": { rows: [{ id: "1", status: "closed_won" }] },
+    });
 
     const res = await patch({ status: "closed_won" });
 
@@ -267,7 +272,9 @@ describe("PATCH /api/leads/:id", () => {
   });
 
   it("does not insert the note when the status transition is rejected", async () => {
-    scriptClient({ "FOR UPDATE": { rows: [{ id: "1", status: "closed_won" }] } });
+    scriptClient({
+      "FOR UPDATE": { rows: [{ id: "1", status: "closed_won" }] },
+    });
 
     const res = await patch({ status: "new", note: "Reopening" });
 

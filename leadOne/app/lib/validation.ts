@@ -17,38 +17,30 @@ export const leadStatuses = [
 ] as const;
 
 // Normalize Canadian phone numbers
-export function normalizeCanadianPhone(phone: string): string | null {
-  const digits = phone.replace(/\D/g, "");
+export function normalizeCanadianPhone(input: string): string {
+  const digits = input.replace(/\D/g, "");
+  const match = digits.match(/^1?([2-9]\d{2}[2-9]\d{6})$/);
 
-  let normalized: string;
-
-  if (digits.length === 10) {
-    normalized = `1${digits}`;
-  } else if (digits.length === 11 && digits.startsWith("1")) {
-    normalized = digits;
-  } else {
-    return null;
+  if (!match) {
+    throw new Error("Invalid Canadian phone number");
   }
 
-  // Canadian/North American area code and exchange
-  // must begin with digits 2-9
-  if (
-    normalized[1] < "2" ||
-    normalized[1] > "9" ||
-    normalized[4] < "2" ||
-    normalized[4] > "9"
-  ) {
-    return null;
-  }
-
-  return `+${normalized}`;
+  return `+1${match[1]}`;
 }
 
 // Create lead validation
 export const createLeadSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(100, "Name cannot exceed 100 characters"),
 
-  phone: z.string().min(1, "Phone is required"),
+  phone: z
+    .string()
+    .trim()
+    .min(10, "Phone number is too short")
+    .max(20, "Phone number is too long"),
 
   email: z
     .string()
@@ -69,11 +61,16 @@ export const updateLeadSchema = z
   .object({
     status: z.enum(leadStatuses).optional(),
 
-    note: z.string().trim().min(1, "Note cannot be empty").optional(),
+    note: z
+      .string()
+      .trim()
+      .min(1, "Note cannot be empty")
+      .max(2000, "Note cannot exceed 2000 characters")
+      .optional(),
   })
   .refine(
     (data) => data.status !== undefined || data.note !== undefined,
     {
-      message: "At least one field (status or note) is required",
+      message: "Provide a status or note to update",
     }
   );

@@ -8,10 +8,6 @@ const pool = new Pool({
   max: 5,
 });
 
-pool.on("connect", () => {
-  console.log("PostgreSQL connected successfully");
-});
-
 pool.on("error", (error) => {
   console.error("Unexpected PostgreSQL error:", error);
 });
