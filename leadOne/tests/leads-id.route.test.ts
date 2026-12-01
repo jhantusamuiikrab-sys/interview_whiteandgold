@@ -8,6 +8,8 @@ vi.mock("@/app/lib/db", () => ({ default: mockPool }));
 import { DELETE, GET, PATCH } from "@/app/api/leads/[id]/route";
 import { API_KEY, authed, idContext, makeRequest } from "./helpers";
 
+type TestHeaders = Record<string, string>;
+
 const url = (id: string) => `http://localhost/api/leads/${id}`;
 
 const client = { query: vi.fn(), release: vi.fn() };
@@ -39,7 +41,7 @@ beforeEach(() => {
 });
 
 describe("GET /api/leads/:id", () => {
-  const get = (id = "1", headers = authed()) =>
+  const get = (id = "1", headers: TestHeaders = authed()) =>
     GET(makeRequest(url(id), { headers }), idContext(id));
 
   it("requires authentication", async () => {
@@ -88,7 +90,7 @@ describe("GET /api/leads/:id", () => {
 });
 
 describe("PATCH /api/leads/:id", () => {
-  const patch = (body: unknown, id = "1", headers = authed()) =>
+  const patch = (body: unknown, id = "1", headers: TestHeaders = authed()) =>
     PATCH(
       makeRequest(url(id), { method: "PATCH", headers, body }),
       idContext(id),
@@ -316,8 +318,8 @@ describe("PATCH /api/leads/:id", () => {
 });
 
 describe("DELETE /api/leads/:id", () => {
-  const del = (id = "1", headers = authed()) =>
-    DELETE(makeRequest(url(id), { method: "DELETE", headers }), idContext(id));
+  const del = (id = "1", headers: TestHeaders = authed()) =>
+  DELETE(makeRequest(url(id), { method: "DELETE", headers }), idContext(id));
 
   it("requires authentication", async () => {
     expect((await del("1", {})).status).toBe(401);

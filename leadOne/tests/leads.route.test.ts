@@ -7,7 +7,7 @@ vi.mock("@/app/lib/db", () => ({ default: mockPool }));
 
 import { GET, POST } from "@/app/api/leads/route";
 import { API_KEY, authed, makeRequest } from "./helpers";
-
+type TestHeaders = Record<string, string>;
 const URL_BASE = "http://localhost/api/leads";
 
 beforeEach(() => {
@@ -25,7 +25,7 @@ describe("POST /api/leads", () => {
     looking_for: "2 bed condo",
   };
 
-  const post = (body: unknown, headers = authed()) =>
+  const post = (body: unknown, headers: TestHeaders = authed()) =>
     POST(makeRequest(URL_BASE, { method: "POST", headers, body }));
 
   it("requires authentication", async () => {
@@ -141,7 +141,7 @@ describe("POST /api/leads", () => {
 });
 
 describe("GET /api/leads", () => {
-  const get = (query = "", headers = authed()) =>
+  const get = (query = "", headers: TestHeaders = authed()) =>
     GET(makeRequest(`${URL_BASE}${query}`, { headers }));
 
   it("requires authentication", async () => {
