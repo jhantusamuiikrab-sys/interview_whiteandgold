@@ -2,7 +2,7 @@
 
 A small REST API for a GTA real estate team that receives leads from their website, Instagram, Facebook ads, phone calls and referrals. Every lead lands in one place, duplicates are blocked, and agents can filter leads, move them through a pipeline and add notes.
 
-- **Live API base URL:** `https://YOUR-APP.vercel.app`
+- **Live API base URL:** `https://lead-generation-swart.vercel.app/`
 - **Stack:** Next.js (App Router) + TypeScript, Supabase PostgreSQL (`pg`), Zod, Vitest, Vercel
 - **Dashboard:** a small demo UI served at `/` (see [Dashboard](#dashboard-and-the-api-key))
 
@@ -59,7 +59,7 @@ Every response has `success` (`true`/`false`). Successes add `data`; failures ad
 Required: `name`, `phone`, `source` (`website` | `instagram` | `facebook` | `phone` | `referral`). Optional: `email`, `budget` (number, CAD), `looking_for`.
 
 ```bash
-curl -X POST https://YOUR-APP.vercel.app/api/leads \
+curl -X POST https://lead-generation-swart.vercel.app/api/leads \
   -H "x-api-key: YOUR_KEY" -H "Content-Type: application/json" \
   -d '{"name":"Priya Sharma","phone":"(416) 555-0199","source":"website","budget":750000,"looking_for":"3-bed detached in Brampton"}'
 ```
